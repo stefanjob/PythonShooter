@@ -26,8 +26,6 @@ large_font = pygame.font.SysFont(None, 64)
 enemy_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "enemy.png"))
 player_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "player.png"))
 
-
-
 # ----------------------------------
 # JOYSTICK SETUP
 # ----------------------------------
@@ -279,6 +277,9 @@ while running:
             bullets.append(bullet)
             shoot_delay = 0.25
 
+            shot_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "shot.mp3"))
+            pygame.mixer.music.play()
+
         # ----------------------------------
         # BULLETS
         # ----------------------------------
@@ -307,6 +308,9 @@ while running:
 
             if enemy.top > HEIGHT:
 
+                death_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "death.wav"))
+                pygame.mixer.music.play()
+
                 enemies.remove(enemy)
                 lives -= 1
 
@@ -320,6 +324,9 @@ while running:
 
                 if bullet.colliderect(enemy):
 
+                    explosion_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "explosion.mp3"))
+                    pygame.mixer.music.play()
+
                     bullets.remove(bullet)
                     enemies.remove(enemy)
 
@@ -331,11 +338,16 @@ while running:
 
             if player.colliderect(enemy):
 
+                death_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "death.wav"))
+                pygame.mixer.music.play()
+                
                 enemies.remove(enemy)
                 lives -= 1
 
         if lives <= 0:
             game_over = True
+            gameover_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "gameover.wav"))
+            pygame.mixer.music.play()
 
     # ----------------------------------
     # DRAWING
@@ -357,7 +369,7 @@ while running:
         draw_text(f"Lives: {lives}", 650, 20)
 
     else:
-
+           
         message = large_font.render(
             "GAME OVER",
             True,
