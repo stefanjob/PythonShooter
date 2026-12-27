@@ -2,9 +2,9 @@
 # Authors: Amy & Stefan Job with chatGPT November 30, 2026
 
 ```bash
-- python3 -m venv .venv
-- source .venv/bin/activate
-- pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Start the game launcher
