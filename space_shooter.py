@@ -1,3 +1,4 @@
+from pathlib import Path
 
 import pygame
 import random
@@ -21,6 +22,11 @@ clock = pygame.time.Clock()
 
 font = pygame.font.SysFont(None, 36)
 large_font = pygame.font.SysFont(None, 64)
+
+enemy_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "enemy.png"))
+player_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "player.png"))
+
+
 
 # ----------------------------------
 # JOYSTICK SETUP
@@ -189,18 +195,8 @@ def create_enemy():
 
 
 def draw_player():
-
     # Spaceship body
-    pygame.draw.polygon(
-        screen,
-        BLUE,
-        [
-            (player.centerx, player.top),
-            (player.left, player.bottom),
-            (player.centerx, player.bottom - 10),
-            (player.right, player.bottom)
-        ]
-    )
+    screen.blit(player_image, player)
 
 
 def draw_text(text, x, y):
@@ -355,7 +351,7 @@ while running:
             pygame.draw.rect(screen, YELLOW, bullet)
 
         for enemy in enemies:
-            pygame.draw.rect(screen, RED, enemy)
+            screen.blit(enemy_image, enemy)
 
         draw_text(f"Score: {score}", 20, 20)
         draw_text(f"Lives: {lives}", 650, 20)
