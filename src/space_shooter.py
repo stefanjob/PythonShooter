@@ -11,6 +11,8 @@ import sys
 pygame.init()
 pygame.joystick.init()
 
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+
 WIDTH = 800
 HEIGHT = 600
 FPS = 60
@@ -23,8 +25,8 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont(None, 36)
 large_font = pygame.font.SysFont(None, 64)
 
-enemy_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "enemy.png"))
-player_image = pygame.image.load(str(Path(__file__).parent / "imgs" / "player.png"))
+enemy_image = pygame.image.load(str(PROJECT_DIR / "imgs" / "enemy.png"))
+player_image = pygame.image.load(str(PROJECT_DIR / "imgs" / "player.png"))
 
 # ----------------------------------
 # JOYSTICK SETUP
@@ -277,7 +279,7 @@ while running:
             bullets.append(bullet)
             shoot_delay = 0.25
 
-            shot_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "shot.mp3"))
+            shot_sound = pygame.mixer.music.load(str(PROJECT_DIR / "sounds" / "shot.mp3"))
             pygame.mixer.music.play()
 
         # ----------------------------------
@@ -308,7 +310,7 @@ while running:
 
             if enemy.top > HEIGHT:
 
-                death_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "death.wav"))
+                death_sound = pygame.mixer.music.load(str(PROJECT_DIR / "sounds" / "death.wav"))
                 pygame.mixer.music.play()
 
                 enemies.remove(enemy)
@@ -324,7 +326,7 @@ while running:
 
                 if bullet.colliderect(enemy):
 
-                    explosion_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "explosion.mp3"))
+                    explosion_sound = pygame.mixer.music.load(str(PROJECT_DIR / "sounds" / "explosion.mp3"))
                     pygame.mixer.music.play()
 
                     bullets.remove(bullet)
@@ -338,7 +340,7 @@ while running:
 
             if player.colliderect(enemy):
 
-                death_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "death.wav"))
+                death_sound = pygame.mixer.music.load(str(PROJECT_DIR / "sounds" / "death.wav"))
                 pygame.mixer.music.play()
                 
                 enemies.remove(enemy)
@@ -346,7 +348,7 @@ while running:
 
         if lives <= 0:
             game_over = True
-            gameover_sound = pygame.mixer.music.load(str(Path(__file__).parent / "sounds" / "gameover.wav"))
+            gameover_sound = pygame.mixer.music.load(str(PROJECT_DIR / "sounds" / "gameover.wav"))
             pygame.mixer.music.play()
 
     # ----------------------------------
@@ -397,4 +399,3 @@ while running:
 
 pygame.quit()
 sys.exit()
-
